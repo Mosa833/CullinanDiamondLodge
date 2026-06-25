@@ -254,6 +254,95 @@ function Index() {
         </div>
       </section>
 
+      {/* Conferencing */}
+      <section id="conference" className="py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-16 items-center">
+          <img
+            src={conferenceImg}
+            alt="Conference room set-up at Cullinan Diamond Lodge"
+            loading="lazy"
+            width={1400}
+            height={1000}
+            className="w-full aspect-[4/3] object-cover"
+          />
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-4">Conferencing</p>
+            <h2 className="font-serif text-4xl md:text-5xl italic mb-6 leading-tight">
+              Close to the city, far from the rat race.
+            </h2>
+            <p className="text-brand-primary/75 leading-relaxed mb-6">
+              Our lodge accommodates <strong>100 delegates classroom-style</strong> and <strong>60 in a U-shape</strong>.
+              Conferencing facilities are fully equipped with whiteboards, data projectors and ample provision for
+              delegates' laptops and devices. A tranquil setting where teams can meet, eat and sleep — all in one place.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-6 mt-8">
+              <div className="border-l-2 border-brand-accent pl-4">
+                <p className="text-[11px] uppercase tracking-widest text-brand-accent mb-2 font-bold">Full Day</p>
+                <ul className="text-sm space-y-1 text-brand-primary/75">
+                  <li>Arrival snack · tea, coffee &amp; juice</li>
+                  <li>Full set-up &amp; PA system</li>
+                  <li>Mid-morning tea break</li>
+                  <li>Lunch</li>
+                  <li>Afternoon tea break</li>
+                </ul>
+              </div>
+              <div className="border-l-2 border-brand-accent pl-4">
+                <p className="text-[11px] uppercase tracking-widest text-brand-accent mb-2 font-bold">Half Day</p>
+                <ul className="text-sm space-y-1 text-brand-primary/75">
+                  <li>Arrival snack · tea, coffee &amp; juice</li>
+                  <li>Full set-up &amp; PA system</li>
+                  <li>Mid-morning tea break</li>
+                  <li>Lunch</li>
+                </ul>
+              </div>
+            </div>
+            <p className="text-xs uppercase tracking-widest text-brand-primary/60 mt-6">
+              Team-building activities on request
+            </p>
+            <button
+              onClick={() => setBookingOpen(true)}
+              className="mt-8 bg-brand-primary text-white px-6 py-3 text-[11px] uppercase tracking-widest hover:bg-brand-accent transition-colors"
+            >
+              Enquire about a conference
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 md:py-32 bg-brand-cream">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center mb-16">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-4">Gallery</p>
+            <h2 className="font-serif text-4xl md:text-5xl italic">A glimpse of the lodge</h2>
+            <p className="max-w-2xl mx-auto mt-6 text-brand-primary/70 leading-relaxed">
+              From candle-lit dinners to garden suites and event halls — a visual walk through Cullinan Diamond Lodge.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            {[
+              { src: heroImg, alt: "Lodge exterior at golden hour" },
+              { src: suiteImg, alt: "Diamond suite with jacuzzi" },
+              { src: diningImg, alt: "Restaurant interior" },
+              { src: roomImg, alt: "Luxury garden room" },
+              { src: eventsImg, alt: "Wedding and events venue" },
+              { src: conferenceImg, alt: "Conference room setup" },
+            ].map((g) => (
+              <div key={g.alt} className="overflow-hidden group">
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  width={800}
+                  height={800}
+                  className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Reviews */}
       <section id="reviews" className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 md:px-8">

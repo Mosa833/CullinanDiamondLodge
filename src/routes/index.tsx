@@ -7,6 +7,7 @@ import suiteImg from "@/assets/suite.jpg";
 import roomImg from "@/assets/room.jpg";
 import diningImg from "@/assets/dining.jpg";
 import eventsImg from "@/assets/events.jpg";
+import conferenceImg from "@/assets/conference.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -74,8 +75,11 @@ function Index() {
             <a href="#about" className="hover:text-brand-accent transition-colors">The Manor</a>
             <a href="#rooms" className="hover:text-brand-accent transition-colors">Suites</a>
             <a href="#dining" className="hover:text-brand-accent transition-colors">Dining</a>
+            <a href="#conference" className="hover:text-brand-accent transition-colors">Conferencing</a>
+            <a href="#gallery" className="hover:text-brand-accent transition-colors">Gallery</a>
             <a href="#events" className="hover:text-brand-accent transition-colors">Events</a>
             <a href="#reviews" className="hover:text-brand-accent transition-colors">Reviews</a>
+            <a href="#contact" className="hover:text-brand-accent transition-colors">Contact</a>
           </div>
           <button
             onClick={() => setBookingOpen(true)}
@@ -250,6 +254,95 @@ function Index() {
         </div>
       </section>
 
+      {/* Conferencing */}
+      <section id="conference" className="py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-16 items-center">
+          <img
+            src={conferenceImg}
+            alt="Conference room set-up at Cullinan Diamond Lodge"
+            loading="lazy"
+            width={1400}
+            height={1000}
+            className="w-full aspect-[4/3] object-cover"
+          />
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-4">Conferencing</p>
+            <h2 className="font-serif text-4xl md:text-5xl italic mb-6 leading-tight">
+              Close to the city, far from the rat race.
+            </h2>
+            <p className="text-brand-primary/75 leading-relaxed mb-6">
+              Our lodge accommodates <strong>100 delegates classroom-style</strong> and <strong>60 in a U-shape</strong>.
+              Conferencing facilities are fully equipped with whiteboards, data projectors and ample provision for
+              delegates' laptops and devices. A tranquil setting where teams can meet, eat and sleep — all in one place.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-6 mt-8">
+              <div className="border-l-2 border-brand-accent pl-4">
+                <p className="text-[11px] uppercase tracking-widest text-brand-accent mb-2 font-bold">Full Day</p>
+                <ul className="text-sm space-y-1 text-brand-primary/75">
+                  <li>Arrival snack · tea, coffee &amp; juice</li>
+                  <li>Full set-up &amp; PA system</li>
+                  <li>Mid-morning tea break</li>
+                  <li>Lunch</li>
+                  <li>Afternoon tea break</li>
+                </ul>
+              </div>
+              <div className="border-l-2 border-brand-accent pl-4">
+                <p className="text-[11px] uppercase tracking-widest text-brand-accent mb-2 font-bold">Half Day</p>
+                <ul className="text-sm space-y-1 text-brand-primary/75">
+                  <li>Arrival snack · tea, coffee &amp; juice</li>
+                  <li>Full set-up &amp; PA system</li>
+                  <li>Mid-morning tea break</li>
+                  <li>Lunch</li>
+                </ul>
+              </div>
+            </div>
+            <p className="text-xs uppercase tracking-widest text-brand-primary/60 mt-6">
+              Team-building activities on request
+            </p>
+            <button
+              onClick={() => setBookingOpen(true)}
+              className="mt-8 bg-brand-primary text-white px-6 py-3 text-[11px] uppercase tracking-widest hover:bg-brand-accent transition-colors"
+            >
+              Enquire about a conference
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 md:py-32 bg-brand-cream">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center mb-16">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-4">Gallery</p>
+            <h2 className="font-serif text-4xl md:text-5xl italic">A glimpse of the lodge</h2>
+            <p className="max-w-2xl mx-auto mt-6 text-brand-primary/70 leading-relaxed">
+              From candle-lit dinners to garden suites and event halls — a visual walk through Cullinan Diamond Lodge.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            {[
+              { src: heroImg, alt: "Lodge exterior at golden hour" },
+              { src: suiteImg, alt: "Diamond suite with jacuzzi" },
+              { src: diningImg, alt: "Restaurant interior" },
+              { src: roomImg, alt: "Luxury garden room" },
+              { src: eventsImg, alt: "Wedding and events venue" },
+              { src: conferenceImg, alt: "Conference room setup" },
+            ].map((g) => (
+              <div key={g.alt} className="overflow-hidden group">
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  width={800}
+                  height={800}
+                  className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Reviews */}
       <section id="reviews" className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
@@ -291,6 +384,50 @@ function Index() {
               toast.success("Thank you — your review has been posted.");
             }}
           />
+        </div>
+      </section>
+
+      {/* Contact + Map */}
+      <section id="contact" className="bg-white py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center mb-16">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-4">Contact Us</p>
+            <h2 className="font-serif text-4xl md:text-5xl italic">Find your way to us</h2>
+            <p className="max-w-2xl mx-auto mt-6 text-brand-primary/70 leading-relaxed">
+              Located in the historic diamond town of Cullinan, just 40 minutes east of Pretoria.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <div className="border-t-2 border-brand-accent pt-6">
+              <h5 className="font-serif text-xl mb-3">Address</h5>
+              <p className="text-sm text-brand-primary/75 leading-relaxed">
+                81 Oak Avenue<br />Cullinan, 1000<br />Gauteng, South Africa
+              </p>
+            </div>
+            <div className="border-t-2 border-brand-accent pt-6">
+              <h5 className="font-serif text-xl mb-3">Reservations</h5>
+              <p className="text-sm text-brand-primary/75 leading-relaxed">
+                reservations@cullinanlodge.co.za<br />+27 (0)12 734 0000
+              </p>
+            </div>
+            <div className="border-t-2 border-brand-accent pt-6">
+              <h5 className="font-serif text-xl mb-3">Reception Hours</h5>
+              <p className="text-sm text-brand-primary/75 leading-relaxed">
+                Mon — Sun · 07:00 — 22:00<br />Late check-in by arrangement
+              </p>
+            </div>
+          </div>
+          <div className="overflow-hidden shadow-2xl border border-stone-100">
+            <iframe
+              title="Map to Cullinan Diamond Lodge"
+              src="https://www.google.com/maps?q=Cullinan+Diamond+Lodge,+Cullinan,+South+Africa&output=embed"
+              width="100%"
+              height="450"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full block border-0"
+            />
+          </div>
         </div>
       </section>
 

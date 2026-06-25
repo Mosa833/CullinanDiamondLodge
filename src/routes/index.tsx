@@ -7,6 +7,7 @@ import suiteImg from "@/assets/suite.jpg";
 import roomImg from "@/assets/room.jpg";
 import diningImg from "@/assets/dining.jpg";
 import eventsImg from "@/assets/events.jpg";
+import conferenceImg from "@/assets/conference.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -74,8 +75,11 @@ function Index() {
             <a href="#about" className="hover:text-brand-accent transition-colors">The Manor</a>
             <a href="#rooms" className="hover:text-brand-accent transition-colors">Suites</a>
             <a href="#dining" className="hover:text-brand-accent transition-colors">Dining</a>
+            <a href="#conference" className="hover:text-brand-accent transition-colors">Conferencing</a>
+            <a href="#gallery" className="hover:text-brand-accent transition-colors">Gallery</a>
             <a href="#events" className="hover:text-brand-accent transition-colors">Events</a>
             <a href="#reviews" className="hover:text-brand-accent transition-colors">Reviews</a>
+            <a href="#contact" className="hover:text-brand-accent transition-colors">Contact</a>
           </div>
           <button
             onClick={() => setBookingOpen(true)}

@@ -7,10 +7,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { BookingDialog } from "@/components/ui/bookingdialog";
+import { useEffect, useState, type ReactNode } from "react";
+import { Toaster } from "sonner"; 
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { reportLovableError } from "../lib/error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -77,14 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Cullinan Diamond Lodge — Boutique Hotel near Pretoria" },
+      {
+        name: "description",
+        content: "A heritage boutique lodge in Cullinan, Gauteng. 29 stylish rooms, two jacuzzi suites, an in-house restaurant, weddings, conferences and team-building.",
+      },
+      { name: "author", content: "Cullinan Diamond Lodge" },
+      { property: "og:title", content: "Cullinan Diamond Lodge" },
+      {
+        property: "og:description",
+        content: "29 rooms, two jacuzzi suites, restaurant, weddings and conferences in the historic diamond town just east of Pretoria.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -121,11 +127,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="bg-brand-cream font-sans text-brand-primary min-h-screen flex flex-col">
+        <Toaster richColors position="top-center" />
+
+        {/* Core Nested Router View */}
+        <div className="flex-1">
+          <Outlet />
+        </div>
+
+        {/* Modal Controller */}
+        <BookingDialog open={bookingOpen} onOpenChange={setBookingOpen} />
+      </div>
     </QueryClientProvider>
   );
 }

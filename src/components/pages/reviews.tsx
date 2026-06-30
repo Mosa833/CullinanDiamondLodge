@@ -1,12 +1,27 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+
 type Review = {
   name: string;
   rating: number;
   body: string;
   when: string;
 };
+
+// Fallback initial values if not provided through tabs architecture
+const initialReviewsFallback: Review[] = [
+  {
+    name: "Elizabeth W.",
+    rating: 5,
+    body: "A truly magical stay. The attention to detail in the rooms is unmatched. We felt like royalty from start to finish.",
+    when: "Stayed May 2024",
+  },
+];
+
+function ReviewsRouteComponent() {
+  return <ReviewsPage initialReviews={initialReviewsFallback} />;
+}
 
 export function ReviewsPage({ initialReviews }: { initialReviews: Review[] }) {
   const [reviews, setReviews] = useState<Review[]>(initialReviews);

@@ -1,4 +1,6 @@
 import conferenceImg from "@/assets/conference.jpg";
+import conferencing from "@/assets/conferencing.png";
+
 
 interface ConferencingPageProps {
   onEnquire?: () => void;
@@ -9,7 +11,7 @@ export function ConferencingPage({ onEnquire }: ConferencingPageProps) {
     <section id="conference" className="py-24 md:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-16 items-center">
         <img
-          src={conferenceImg}
+          src={conferencing}
           alt="Conference room set-up at Cullinan Diamond Lodge"
           loading="lazy"
           width={1400}

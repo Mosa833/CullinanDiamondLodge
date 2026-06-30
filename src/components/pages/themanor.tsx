@@ -1,7 +1,7 @@
+
 export function TheManorPage() {
   return (
-    <section id="about" className="max-w-5xl mx-auto px-6 md:px-8 py-24 md:py-32 text-center">
-      <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-6">The Lodge</p>
+    <section id="about" className="max-w-5xl mx-auto px-6 md:px-8 py-24 md:py-32 text-center">      <p className="text-[11px] uppercase tracking-[0.3em] text-brand-accent mb-6">The Lodge</p>
       <h2 className="font-serif text-4xl md:text-5xl italic mb-8 leading-tight">
         A sanctuary in the heart of a diamond town.
       </h2>

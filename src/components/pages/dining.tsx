@@ -1,11 +1,13 @@
 import diningImg from "@/assets/dining.jpg";
+import restuarant from "@/assets/restuarant.jpeg";
+
 
 export function DiningPage() {
   return (
     <section id="dining" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-16 items-center">
         <img
-          src={diningImg}
+          src={restuarant}
           alt="Cullinan Diamond Lodge restaurant"
           loading="lazy"
           width={1400}

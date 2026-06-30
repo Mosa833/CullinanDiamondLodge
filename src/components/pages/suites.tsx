@@ -1,5 +1,7 @@
 import suiteImg from "@/assets/suite.jpg";
 import roomImg from "@/assets/room.jpg";
+import room1 from "@/assets/room-1.png";
+import room2 from "@/assets/room2.png";
 
 export function SuitesPage() {
   return (
@@ -18,12 +20,12 @@ export function SuitesPage() {
           <article className="group">
             <div className="overflow-hidden">
               <img
-                src={suiteImg}
+                src={room1}
                 alt="Diamond Suite with Jacuzzi"
                 loading="lazy"
-                width={1200}
-                height={1500}
-                className="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
+                width={800}
+                height={1200}
+                className="w-11/12 mx-auto aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="pt-6">
@@ -44,13 +46,13 @@ export function SuitesPage() {
 
           <article className="group">
             <div className="overflow-hidden">
-              <img
-                src={roomImg}
+             <img
+                src={room2}
                 alt="Luxury Garden Room"
                 loading="lazy"
                 width={1200}
                 height={1500}
-                className="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-11/12 mx-auto aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="pt-6">

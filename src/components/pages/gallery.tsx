@@ -2,8 +2,20 @@ import heroImg from "@/assets/hero.jpg";
 import suiteImg from "@/assets/suite.jpg";
 import diningImg from "@/assets/dining.jpg";
 import roomImg from "@/assets/room.jpg";
-import eventsImg from "@/assets/events.jpg";
-import conferenceImg from "@/assets/conference.jpg";
+
+import events from "@/assets/events.png";
+import event4 from "@/assets/event-4.png";
+import event3 from "@/assets/event-3.png";
+
+import place1 from "@/assets/place-1.png";
+import place2 from "@/assets/place-2.png";
+import place3 from "@/assets/place-3.png";
+import place4 from "@/assets/place-4.png";
+
+import staff1 from "@/assets/staff-1.png";
+import staff2 from "@/assets/staff-2.png";
+import staff3 from "@/assets/staff-3.png";
+
 
 export function GalleryPage() {
   return (
@@ -18,12 +30,15 @@ export function GalleryPage() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
           {[
-            { src: heroImg, alt: "Lodge exterior at golden hour" },
-            { src: suiteImg, alt: "Diamond suite with jacuzzi" },
-            { src: diningImg, alt: "Restaurant interior" },
-            { src: roomImg, alt: "Luxury garden room" },
-            { src: eventsImg, alt: "Wedding and events venue" },
-            { src: conferenceImg, alt: "Conference room setup" },
+            { src: place1, alt: "Lodge exterior at golden hour" },
+            { src: place3, alt: "Restaurant interior" },
+            { src: place4, alt: "Luxury garden room" },
+            { src: events, alt: "Lodge exterior at golden hour" },
+            { src: event3, alt: "Restaurant interior" },
+            { src: event4, alt: "Luxury garden room" } ,
+            { src: staff1, alt: "Lodge exterior at golden hour" },
+            { src: staff2, alt: "Restaurant interior" },
+            { src: staff3, alt: "Luxury garden room" } 
           ].map((g) => (
             <div key={g.alt} className="overflow-hidden group">
               <img

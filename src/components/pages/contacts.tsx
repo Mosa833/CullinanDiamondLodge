@@ -1,3 +1,4 @@
+
 export function ContactPage() {
   return (
     <section id="contact" className="bg-white py-24 md:py-32">
@@ -19,7 +20,21 @@ export function ContactPage() {
           <div className="border-t-2 border-brand-accent pt-6">
             <h5 className="font-serif text-xl mb-3">Reservations</h5>
             <p className="text-sm text-brand-primary/75 leading-relaxed">
-              reservations@cullinanlodge.co.za<br />+27 (0)12 734 0000
+
+               <a
+                  href="mailto:reservations@cullinanlodge.co.za"
+                  className="hover:underline hover:text-brand-primary transition-colors"
+                >
+                  reservations@cullinanlodge.co.za
+                </a>
+              
+              <br />
+              <a
+                href="tel:+27127340000"
+                className="hover:underline hover:text-brand-primary transition-colors"
+              >
+                +27 (0)12 734 0000
+              </a>
             </p>
           </div>
           <div className="border-t-2 border-brand-accent pt-6">

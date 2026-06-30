@@ -3,18 +3,22 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import heroImg from "@/assets/hero.jpg";
+import view from "@/assets/view-CDL.jpeg";
 
-// Explicit file imports for page rendering
-import { TheManorPage } from "@/routes/themanor.tsx";
-import { SuitesPage } from "@/routes/suites.tsx";
-import { DiningPage } from "@/routes/dining.tsx";
-import { ConferencingPage } from "@/routes/conference.tsx";
-import { GalleryPage } from "@/routes/gallery.tsx";
-import { EventsPage } from "@/routes/events.tsx";
-import { ReviewsPage } from "@/routes/reviews.tsx";
-import { ContactPage } from "@/routes/contacts.tsx";
+
+// Change these imports from @/routes/ to your new components path:
+import { TheManorPage } from "@/components/pages/themanor.tsx";
+import { SuitesPage } from "@/components/pages/suites.tsx";
+import { DiningPage } from "@/components/pages/dining.tsx";
+import { ConferencingPage } from "@/components/pages/conference.tsx";
+import { GalleryPage } from "@/components/pages/gallery.tsx";
+import { EventsPage } from "@/components/pages/events.tsx";
+import { ReviewsPage } from "@/components/pages/reviews.tsx";
+import { ContactPage } from "@/components/pages/contacts.tsx";
 
 export const Route = createFileRoute("/")({
+
+  component: Index,
   head: () => ({
     meta: [
       { title: "Cullinan Diamond Lodge — Boutique Hotel near Pretoria" },
@@ -31,7 +35,6 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: Index,
 });
 
 type Review = {
@@ -63,6 +66,7 @@ const initialReviews: Review[] = [
 ];
 
 function Index() {
+  
   const [bookingOpen, setBookingOpen] = useState(false);
   // Manage navigation view state cleanly
   const [activeTab, setActiveTab] = useState<"all" | "manor" | "suites" | "dining" | "conference" | "gallery" | "events" | "reviews" | "contact">("all");
@@ -102,7 +106,7 @@ function Index() {
       {activeTab === "all" && (
         <section id="top" className="relative h-[85vh] min-h-[560px] flex items-center justify-center overflow-hidden">
           <img
-            src={heroImg}
+            src={view}
             alt="Cullinan Diamond Lodge exterior at golden hour"
             width={1920}
             height={1080}
@@ -142,7 +146,6 @@ function Index() {
             <p className="max-w-sm mb-6 leading-relaxed">
               Nestled in the historic diamond mining town just east of Pretoria, offering a blend of heritage charm and contemporary hospitality.
             </p>
-            <button onClick={() => setBookingOpen(true)} className="bg-brand-accent text-white px-6 py-3 text-[11px] uppercase tracking-widest hover:bg-brand-accent-dark transition-colors">Book Your Stay</button>
           </div>
           <div className="space-y-2 text-sm">
             <h5 className="text-white font-bold mb-4 uppercase text-xs tracking-widest">Visit</h5>
@@ -152,8 +155,23 @@ function Index() {
           </div>
           <div className="space-y-2 text-sm">
             <h5 className="text-white font-bold mb-4 uppercase text-xs tracking-widest">Contact</h5>
-            <p>reservations@cullinanlodge.co.za</p>
-            <p>+27 (0)12 734 0000</p>
+            <p>
+               <a
+                  href="mailto:reservations@cullinanlodge.co.za"
+                  className="hover:underline hover:text-white"
+                >
+                  reservations@cullinanlodge.co.za
+                </a>
+              
+              </p>
+            <p>
+                <a
+                  href="tel:+27127340000"
+                  className="hover:underline hover:text-white"
+                >
+                  +27 (0)12 734 0000
+                </a>
+              </p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row gap-2 md:gap-0 justify-between text-[10px] uppercase tracking-widest">

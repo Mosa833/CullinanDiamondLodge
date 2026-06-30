@@ -1,4 +1,6 @@
 import eventsImg from "@/assets/events.jpg";
+import events from "@/assets/events.png";
+
 
 export function EventsPage() {
   return (
@@ -29,7 +31,7 @@ export function EventsPage() {
           </div>
         </div>
         <img
-          src={eventsImg}
+          src={events}
           alt="Wedding and events venue at Cullinan Diamond Lodge"
           loading="lazy"
           width={1400}
